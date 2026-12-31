@@ -5,6 +5,51 @@
     "en": "Kzarka",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon"
+        ],
+        "times": [
+          "02:00"
+        ]
+      },
+      {
+        "days": [
+          "tue",
+          "sun"
+        ],
+        "times": [
+          "20:00"
+        ]
+      },
+      {
+        "days": [
+          "wed"
+        ],
+        "times": [
+          "23:30"
+        ]
+      },
+      {
+        "days": [
+          "thu"
+        ],
+        "times": [
+          "11:00"
+        ]
+      },
+      {
+        "days": [
+          "fri",
+          "sat"
+        ],
+        "times": [
+          "16:00"
+        ]
+      }
     ]
   },
   {
@@ -13,6 +58,52 @@
     "en": "Nouver",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon"
+        ],
+        "times": [
+          "11:00"
+        ]
+      },
+      {
+        "days": [
+          "tue"
+        ],
+        "times": [
+          "02:00",
+          "16:00"
+        ]
+      },
+      {
+        "days": [
+          "thu"
+        ],
+        "times": [
+          "16:00",
+          "20:00"
+        ]
+      },
+      {
+        "days": [
+          "fri"
+        ],
+        "times": [
+          "20:00"
+        ]
+      },
+      {
+        "days": [
+          "sun"
+        ],
+        "times": [
+          "02:00",
+          "23:30"
+        ]
+      }
     ]
   },
   {
@@ -21,6 +112,51 @@
     "en": "Karanda",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon"
+        ],
+        "times": [
+          "20:00"
+        ]
+      },
+      {
+        "days": [
+          "tue"
+        ],
+        "times": [
+          "23:30"
+        ]
+      },
+      {
+        "days": [
+          "wed",
+          "sun"
+        ],
+        "times": [
+          "16:00"
+        ]
+      },
+      {
+        "days": [
+          "thu"
+        ],
+        "times": [
+          "02:00"
+        ]
+      },
+      {
+        "days": [
+          "fri",
+          "sat"
+        ],
+        "times": [
+          "11:00"
+        ]
+      }
     ]
   },
   {
@@ -29,6 +165,51 @@
     "en": "Kutum",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon"
+        ],
+        "times": [
+          "16:00"
+        ]
+      },
+      {
+        "days": [
+          "tue",
+          "sun"
+        ],
+        "times": [
+          "11:00"
+        ]
+      },
+      {
+        "days": [
+          "wed"
+        ],
+        "times": [
+          "20:00"
+        ]
+      },
+      {
+        "days": [
+          "thu"
+        ],
+        "times": [
+          "23:30"
+        ]
+      },
+      {
+        "days": [
+          "fri",
+          "sat"
+        ],
+        "times": [
+          "02:00"
+        ]
+      }
     ]
   },
   {
@@ -37,6 +218,26 @@
     "en": "Offin",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon",
+          "fri"
+        ],
+        "times": [
+          "23:30"
+        ]
+      },
+      {
+        "days": [
+          "wed"
+        ],
+        "times": [
+          "02:00"
+        ]
+      }
     ]
   },
   {
@@ -45,6 +246,40 @@
     "en": "Garmoth",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "times": [
+          "14:00",
+          "23:15"
+        ]
+      },
+      {
+        "days": [
+          "sat"
+        ],
+        "times": [
+          "14:00"
+        ]
+      },
+      {
+        "days": [
+          "sun"
+        ],
+        "times": [
+          "00:15",
+          "14:00",
+          "23:15"
+        ]
+      }
     ]
   },
   {
@@ -53,6 +288,25 @@
     "en": "Vell",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "thu"
+        ],
+        "times": [
+          "00:15"
+        ]
+      },
+      {
+        "days": [
+          "sun"
+        ],
+        "times": [
+          "17:00"
+        ]
+      }
     ]
   },
   {
@@ -62,6 +316,23 @@
     "categories": [
       "world",
       "hunting"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "times": [
+          "19:30"
+        ]
+      }
     ]
   },
   {
@@ -70,6 +341,18 @@
     "en": "Quint",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "wed",
+          "sat"
+        ],
+        "times": [
+          "19:00"
+        ]
+      }
     ]
   },
   {
@@ -78,6 +361,18 @@
     "en": "Muraka",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "wed",
+          "sat"
+        ],
+        "times": [
+          "19:00"
+        ]
+      }
     ]
   },
   {
@@ -86,6 +381,52 @@
     "en": "Sangoon",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon"
+        ],
+        "times": [
+          "20:00"
+        ]
+      },
+      {
+        "days": [
+          "tue",
+          "wed"
+        ],
+        "times": [
+          "16:00"
+        ]
+      },
+      {
+        "days": [
+          "thu"
+        ],
+        "times": [
+          "11:00"
+        ]
+      },
+      {
+        "days": [
+          "fri"
+        ],
+        "times": [
+          "02:00",
+          "23:30"
+        ]
+      },
+      {
+        "days": [
+          "sun"
+        ],
+        "times": [
+          "02:00",
+          "20:00"
+        ]
+      }
     ]
   },
   {
@@ -94,6 +435,59 @@
     "en": "Golden Pig King",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon",
+          "sat"
+        ],
+        "times": [
+          "16:00"
+        ]
+      },
+      {
+        "days": [
+          "tue"
+        ],
+        "times": [
+          "11:00"
+        ]
+      },
+      {
+        "days": [
+          "wed"
+        ],
+        "times": [
+          "02:00"
+        ]
+      },
+      {
+        "days": [
+          "thu"
+        ],
+        "times": [
+          "02:00",
+          "23:30"
+        ]
+      },
+      {
+        "days": [
+          "fri"
+        ],
+        "times": [
+          "20:00"
+        ]
+      },
+      {
+        "days": [
+          "sun"
+        ],
+        "times": [
+          "23:30"
+        ]
+      }
     ]
   },
   {
@@ -102,6 +496,52 @@
     "en": "Uturi",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon",
+          "sat"
+        ],
+        "times": [
+          "11:00"
+        ]
+      },
+      {
+        "days": [
+          "tue"
+        ],
+        "times": [
+          "02:00",
+          "23:30"
+        ]
+      },
+      {
+        "days": [
+          "wed"
+        ],
+        "times": [
+          "23:30"
+        ]
+      },
+      {
+        "days": [
+          "thu"
+        ],
+        "times": [
+          "20:00"
+        ]
+      },
+      {
+        "days": [
+          "fri",
+          "sun"
+        ],
+        "times": [
+          "16:00"
+        ]
+      }
     ]
   },
   {
@@ -110,6 +550,52 @@
     "en": "Bulgasal",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [
+      {
+        "days": [
+          "mon"
+        ],
+        "times": [
+          "02:00",
+          "23:30"
+        ]
+      },
+      {
+        "days": [
+          "tue",
+          "wed"
+        ],
+        "times": [
+          "20:00"
+        ]
+      },
+      {
+        "days": [
+          "thu"
+        ],
+        "times": [
+          "16:00"
+        ]
+      },
+      {
+        "days": [
+          "fri",
+          "sun"
+        ],
+        "times": [
+          "11:00"
+        ]
+      },
+      {
+        "days": [
+          "sat"
+        ],
+        "times": [
+          "02:00"
+        ]
+      }
     ]
   },
   {
@@ -118,6 +604,14 @@
     "en": "Black Phoenix",
     "categories": [
       "world"
+    ],
+    "source": "https://www.kr.playblackdesert.com/ko-KR/Wiki?wikiNo=167",
+    "schedule": [],
+    "mayReplace": [
+      "sangoon",
+      "goldenPig",
+      "uturi",
+      "bulgasal"
     ]
   },
   {
