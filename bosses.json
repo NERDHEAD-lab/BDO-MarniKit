@@ -1,0 +1,169 @@
+[
+  {
+    "id": "kzarka",
+    "ko": "크자카",
+    "en": "Kzarka"
+  },
+  {
+    "id": "nouver",
+    "ko": "누베르",
+    "en": "Nouver"
+  },
+  {
+    "id": "karanda",
+    "ko": "카란다",
+    "en": "Karanda"
+  },
+  {
+    "id": "kutum",
+    "ko": "쿠툼",
+    "en": "Kutum"
+  },
+  {
+    "id": "offin",
+    "ko": "오핀",
+    "en": "Offin"
+  },
+  {
+    "id": "garmoth",
+    "ko": "가모스",
+    "en": "Garmoth"
+  },
+  {
+    "id": "vell",
+    "ko": "벨",
+    "en": "Vell"
+  },
+  {
+    "id": "rawr",
+    "ko": "라우라우",
+    "en": "Rawr-Rawr"
+  },
+  {
+    "id": "quint",
+    "ko": "귄트",
+    "en": "Quint"
+  },
+  {
+    "id": "muraka",
+    "ko": "무라카",
+    "en": "Muraka"
+  },
+  {
+    "id": "sangoon",
+    "ko": "산군",
+    "en": "Sangoon"
+  },
+  {
+    "id": "goldenPig",
+    "ko": "금돼지 왕",
+    "en": "Golden Pig King"
+  },
+  {
+    "id": "uturi",
+    "ko": "우투리",
+    "en": "Uturi"
+  },
+  {
+    "id": "bulgasal",
+    "ko": "불가살",
+    "en": "Bulgasal"
+  },
+  {
+    "id": "blackPhoenix",
+    "ko": "흑봉황",
+    "en": "Black Phoenix"
+  },
+  {
+    "id": "redNose",
+    "ko": "빨간코",
+    "en": "Red Nose"
+  },
+  {
+    "id": "begg",
+    "ko": "비겁한 베그",
+    "en": "Dastard Bheg",
+    "aliases": [
+      "베그"
+    ]
+  },
+  {
+    "id": "mudster",
+    "ko": "거대한 진흙 괴물",
+    "en": "Giant Mudster",
+    "aliases": [
+      "진흙"
+    ]
+  },
+  {
+    "id": "tree",
+    "ko": "우둔한 나무 정령",
+    "en": "Dim Tree Spirit",
+    "aliases": [
+      "우둔"
+    ]
+  },
+  {
+    "id": "katzvariak",
+    "ko": "카츠바리악",
+    "en": "Katzvariak"
+  },
+  {
+    "id": "khan",
+    "ko": "칸",
+    "en": "Khan"
+  },
+  {
+    "id": "ferrid",
+    "ko": "페리드",
+    "en": "Ferrid"
+  },
+  {
+    "id": "org",
+    "ko": "오르그",
+    "en": "Org"
+  },
+  {
+    "id": "moghulis",
+    "ko": "모굴리스",
+    "en": "Moghulis"
+  },
+  {
+    "id": "gumiho",
+    "ko": "구미호",
+    "en": "Gumiho"
+  },
+  {
+    "id": "duoksini",
+    "ko": "두억시니",
+    "en": "Duoksini"
+  },
+  {
+    "id": "erebjork",
+    "ko": "에레보크",
+    "en": "Erebjork"
+  },
+  {
+    "id": "lekrashan",
+    "ko": "레크라샨",
+    "en": "Lekrashan"
+  },
+  {
+    "id": "shadow",
+    "ko": "검은 그림자",
+    "en": "Black Shadow",
+    "aliases": [
+      "검은그림자"
+    ],
+    "retired": true
+  },
+  {
+    "id": "puturum",
+    "ko": "고대의 푸투룸",
+    "en": "Ancient Puturum",
+    "aliases": [
+      "푸투룸"
+    ],
+    "retired": true
+  }
+]
