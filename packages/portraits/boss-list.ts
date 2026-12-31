@@ -20,15 +20,30 @@ export type BossSchedule = {
 export type Boss = {
   categories?: BossCategory[]
   id: string
-  ko: string
-  en: string
-  aliases?: string[]
   retired?: boolean
   start?: string
   end?: string
   source?: string
   schedule?: BossSchedule[]
   mayReplace?: string[]
+}
+
+type BossLabel = { name: string; aliases?: string[] }
+export type BossTranslations = {
+  ko: Record<string, BossLabel>
+  en: Record<string, BossLabel | null>
+}
+export type BossCatalog = { bosses: Boss[]; i18n: BossTranslations }
+
+export function bossName(i18n: BossTranslations, id: string, language: keyof BossTranslations) {
+  return i18n[language][id]?.name ?? i18n.ko[id]?.name ?? id
+}
+
+export function bossNames(i18n: BossTranslations, id: string) {
+  return Object.values(i18n).flatMap((table) => {
+    const entry = table[id]
+    return entry ? [entry.name, ...(entry.aliases ?? [])] : []
+  })
 }
 
 function validateSchedule(value: unknown) {
@@ -83,10 +98,9 @@ export function koreanTime(input: string) {
   return `${local}+09:00`
 }
 
-export function validateBosses(data: unknown): Boss[] {
+function validateBosses(data: unknown): Boss[] {
   if (!Array.isArray(data) || !data.length || data.length > 500) throw Error("Invalid boss list")
-  const byId = new Map<string, Boss>(),
-    names = new Map<string, string>()
+  const byId = new Map<string, Boss>()
   for (const b of data) {
     if (
       !b ||
@@ -95,21 +109,15 @@ export function validateBosses(data: unknown): Boss[] {
       byId.has(b.id) ||
       (b.categories !== undefined &&
         (!validCategories(b.categories) || b.categories.includes("event") !== !!b.start)) ||
-      !label(b.ko) ||
-      !label(b.en) ||
-      (b.retired !== undefined && b.retired !== true) ||
-      (b.aliases !== undefined && (!Array.isArray(b.aliases) || b.aliases.length > 10))
+      "ko" in b ||
+      "en" in b ||
+      "aliases" in b ||
+      (b.retired !== undefined && b.retired !== true)
     )
       throw Error("Invalid boss")
     byId.set(b.id, b)
     if (b.schedule !== undefined) validateSchedule(b.schedule)
     if (b.retired && b.schedule?.length) throw Error("Retired boss cannot have a schedule")
-    for (const s of [b.ko, b.en, ...(b.aliases ?? [])]) {
-      if (!label(s)) throw Error("Invalid name")
-      const key = nameKey(s)
-      if (names.has(key) && names.get(key) !== b.id) throw Error("Duplicate name")
-      names.set(key, b.id)
-    }
     if (
       b.source !== undefined &&
       (typeof b.source !== "string" ||
@@ -151,6 +159,63 @@ export function validateBosses(data: unknown): Boss[] {
   return data
 }
 
+function dictionary(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === "object" && !Array.isArray(value)
+}
+
+function validLabel(entry: unknown) {
+  if (!dictionary(entry) || !label(entry.name)) return false
+  const aliases = entry.aliases
+  return (
+    aliases === undefined ||
+    (Array.isArray(aliases) && aliases.length <= 10 && aliases.every(label))
+  )
+}
+
+export function validateBossCatalog(input: unknown): BossCatalog {
+  if (!dictionary(input) || !dictionary(input.i18n)) throw Error("Invalid boss catalog")
+  const bosses = validateBosses(input.bosses)
+  const { ko, en } = input.i18n
+  if (
+    !dictionary(ko) ||
+    !dictionary(en) ||
+    Object.keys(ko).length !== bosses.length ||
+    Object.keys(en).length !== bosses.length
+  )
+    throw Error("Incomplete boss translations")
+  const i18n = { ko, en } as BossTranslations
+  const names = new Map<string, string>()
+  for (const { id } of bosses) {
+    if (
+      !Object.hasOwn(ko, id) ||
+      !Object.hasOwn(en, id) ||
+      !validLabel(ko[id]) ||
+      (en[id] !== null && !validLabel(en[id]))
+    )
+      throw Error("Invalid boss translation")
+    for (const text of bossNames(i18n, id)) {
+      const key = nameKey(text)
+      if (names.has(key) && names.get(key) !== id) throw Error("Duplicate name")
+      names.set(key, id)
+    }
+  }
+  return { bosses, i18n }
+}
+
+// One-way conversion for pre-split Pages data and offline v1 caches.
+export function migrateBosses(rows: unknown): BossCatalog {
+  if (!Array.isArray(rows) || rows.length > 500) throw Error("Invalid legacy list")
+  const i18n: BossTranslations = { ko: {}, en: {} }
+  const bosses = rows.map(({ ko, en, aliases, ...boss }) => {
+    if (!label(ko) || !label(en) || typeof boss.id !== "string" || !/^[a-z]/.test(boss.id))
+      throw Error("Invalid legacy boss")
+    i18n.ko[boss.id] = aliases === undefined ? { name: ko } : { name: ko, aliases }
+    i18n.en[boss.id] = en === ko ? null : { name: en }
+    return boss
+  })
+  return validateBossCatalog({ bosses, i18n })
+}
+
 export function statusOf(b: Boss, now: number) {
   if (b.retired) return "retired"
   if (!b.start || !b.end) return "permanent"
@@ -158,8 +223,9 @@ export function statusOf(b: Boss, now: number) {
 }
 
 export function updateBoss(
-  list: Boss[],
+  catalog: BossCatalog,
   input: {
+    id?: string
     name: string
     category?: string
     en?: string
@@ -170,23 +236,21 @@ export function updateBoss(
     mayReplace?: string
   },
 ) {
-  validateBosses(list)
+  const { bosses: list, i18n } = validateBossCatalog(catalog)
   const ko = input.name.trim().normalize("NFKC"),
     start = input.start?.trim(),
     end = input.end?.trim()
   if (!label(ko) || !!start !== !!end)
     throw Error("Provide a name and either both dates or neither")
-  const previous = list.find((b) =>
-    [b.ko, b.en, ...(b.aliases ?? [])].some((s) => nameKey(s) === nameKey(ko)),
-  )
+  const requestedId = input.id?.trim()
+  const previous = list.find((b) => bossNames(i18n, b.id).some((s) => nameKey(s) === nameKey(ko)))
+  if (requestedId && previous?.id !== requestedId) throw Error("Boss ID and name do not match")
   if (previous && (previous.retired || !!previous.start !== !!start))
     throw Error("Conflicting boss type")
   const entry: Boss = previous
     ? { ...previous }
     : {
         id: `kr-${Array.from(nameKey(ko), (s) => s.codePointAt(0)?.toString(36)).join("-")}`,
-        ko,
-        en: ko,
         schedule: [],
       }
 
@@ -198,7 +262,13 @@ export function updateBoss(
   } else if (start && !entry.categories) {
     entry.categories = ["event"]
   }
-  if (input.en?.trim()) entry.en = input.en.trim()
+  const translations: BossTranslations = { ko: { ...i18n.ko }, en: { ...i18n.en } }
+  if (!previous) {
+    translations.ko[entry.id] = { name: ko }
+    translations.en[entry.id] = null
+  }
+  if (input.en?.trim())
+    translations.en[entry.id] = { ...translations.en[entry.id], name: input.en.trim() }
   if (input.source?.trim()) entry.source = input.source.trim()
   if (start && end) {
     entry.start = koreanTime(start)
@@ -216,5 +286,6 @@ export function updateBoss(
     if (Array.isArray(ids) && ids.length === 0) delete entry.mayReplace
     else entry.mayReplace = ids
   }
-  return validateBosses(previous ? list.map((b) => (b === previous ? entry : b)) : [...list, entry])
+  const bosses = previous ? list.map((b) => (b === previous ? entry : b)) : [...list, entry]
+  return validateBossCatalog({ bosses, i18n: translations })
 }

@@ -3,6 +3,9 @@ name: Update boss list
 on:
   workflow_dispatch:
     inputs:
+      id:
+        description: "기존 보스 ID (신규 등록은 빈칸)"
+        type: string
       name:
         description: "보스 이름 (한국어)"
         required: true
@@ -51,8 +54,14 @@ jobs:
           git fetch --depth=1 origin refs/heads/gh-pages
           mkdir site
           git show FETCH_HEAD:bosses.json > site/bosses.json
+          if git cat-file -e FETCH_HEAD:i18n; then
+            mkdir site/i18n
+            git show FETCH_HEAD:i18n/ko.json > site/i18n/ko.json
+            git show FETCH_HEAD:i18n/en.json > site/i18n/en.json
+          fi
       - name: Validate and update
         env:
+          BOSS_ID: ${{ inputs.id }}
           BOSS_NAME: ${{ inputs.name }}
           BOSS_CATEGORY: ${{ inputs.category }}
           BOSS_START: ${{ inputs.start }}
@@ -62,15 +71,17 @@ jobs:
           BOSS_SCHEDULE: ${{ inputs.schedule }}
           BOSS_MAY_REPLACE: ${{ inputs.mayReplace }}
         run: node --experimental-strip-types scripts/update-bosses.mjs
-      - name: Commit only the list
+      - name: Commit the catalog and translations together
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --detach FETCH_HEAD
+          mkdir -p i18n
           cp site/bosses.json bosses.json
-          git add -- bosses.json
+          cp site/i18n/ko.json site/i18n/en.json i18n/
+          git add -- bosses.json i18n/ko.json i18n/en.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update boss list"
+            git commit -m "chore: update boss list and translations"
             git push origin HEAD:refs/heads/gh-pages
           fi
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
