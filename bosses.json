@@ -1,8 +1,6 @@
 [
   {
     "id": "kzarka",
-    "ko": "크자카",
-    "en": "Kzarka",
     "categories": [
       "world"
     ],
@@ -54,8 +52,6 @@
   },
   {
     "id": "nouver",
-    "ko": "누베르",
-    "en": "Nouver",
     "categories": [
       "world"
     ],
@@ -108,8 +104,6 @@
   },
   {
     "id": "karanda",
-    "ko": "카란다",
-    "en": "Karanda",
     "categories": [
       "world"
     ],
@@ -161,8 +155,6 @@
   },
   {
     "id": "kutum",
-    "ko": "쿠툼",
-    "en": "Kutum",
     "categories": [
       "world"
     ],
@@ -214,8 +206,6 @@
   },
   {
     "id": "offin",
-    "ko": "오핀",
-    "en": "Offin",
     "categories": [
       "world"
     ],
@@ -242,8 +232,6 @@
   },
   {
     "id": "garmoth",
-    "ko": "가모스",
-    "en": "Garmoth",
     "categories": [
       "world"
     ],
@@ -284,8 +272,6 @@
   },
   {
     "id": "vell",
-    "ko": "벨",
-    "en": "Vell",
     "categories": [
       "world"
     ],
@@ -311,8 +297,6 @@
   },
   {
     "id": "rawr",
-    "ko": "라우라우",
-    "en": "Rawr-Rawr",
     "categories": [
       "world",
       "hunting"
@@ -337,8 +321,6 @@
   },
   {
     "id": "quint",
-    "ko": "귄트",
-    "en": "Quint",
     "categories": [
       "world"
     ],
@@ -357,8 +339,6 @@
   },
   {
     "id": "muraka",
-    "ko": "무라카",
-    "en": "Muraka",
     "categories": [
       "world"
     ],
@@ -377,8 +357,6 @@
   },
   {
     "id": "sangoon",
-    "ko": "산군",
-    "en": "Sangoon",
     "categories": [
       "world"
     ],
@@ -431,8 +409,6 @@
   },
   {
     "id": "goldenPig",
-    "ko": "금돼지 왕",
-    "en": "Golden Pig King",
     "categories": [
       "world"
     ],
@@ -492,8 +468,6 @@
   },
   {
     "id": "uturi",
-    "ko": "우투리",
-    "en": "Uturi",
     "categories": [
       "world"
     ],
@@ -546,8 +520,6 @@
   },
   {
     "id": "bulgasal",
-    "ko": "불가살",
-    "en": "Bulgasal",
     "categories": [
       "world"
     ],
@@ -600,8 +572,6 @@
   },
   {
     "id": "blackPhoenix",
-    "ko": "흑봉황",
-    "en": "Black Phoenix",
     "categories": [
       "world"
     ],
@@ -616,30 +586,18 @@
   },
   {
     "id": "redNose",
-    "ko": "빨간코",
-    "en": "Red Nose",
     "categories": [
       "field"
     ]
   },
   {
     "id": "begg",
-    "ko": "비겁한 베그",
-    "en": "Dastard Bheg",
-    "aliases": [
-      "베그"
-    ],
     "categories": [
       "field"
     ]
   },
   {
     "id": "mudster",
-    "ko": "거대한 진흙 괴물",
-    "en": "Giant Mudster",
-    "aliases": [
-      "진흙"
-    ],
     "categories": [
       "field",
       "guild"
@@ -647,113 +605,78 @@
   },
   {
     "id": "tree",
-    "ko": "우둔한 나무 정령",
-    "en": "Dim Tree Spirit",
-    "aliases": [
-      "우둔"
-    ],
     "categories": [
       "field"
     ]
   },
   {
     "id": "katzvariak",
-    "ko": "카츠바리악",
-    "en": "Katzvariak",
     "categories": [
       "field"
     ]
   },
   {
     "id": "blueWhale",
-    "ko": "대왕 고래",
-    "en": "Blue Whale",
     "categories": [
       "hunting"
     ]
   },
   {
     "id": "khalk",
-    "ko": "도망자 칼크",
-    "en": "Fugitive Khalk",
-    "aliases": [
-      "칼크"
-    ],
     "categories": [
       "hunting"
     ]
   },
   {
     "id": "khan",
-    "ko": "칸",
-    "en": "Khan",
     "categories": [
       "guild"
     ]
   },
   {
     "id": "ferrid",
-    "ko": "페리드",
-    "en": "Ferrid",
     "categories": [
       "guild"
     ]
   },
   {
     "id": "org",
-    "ko": "오르그",
-    "en": "Org",
     "categories": [
       "guild"
     ]
   },
   {
     "id": "moghulis",
-    "ko": "모굴리스",
-    "en": "Moghulis",
     "categories": [
       "guild"
     ]
   },
   {
     "id": "gumiho",
-    "ko": "구미호",
-    "en": "Gumiho",
     "categories": [
       "guild"
     ]
   },
   {
     "id": "duoksini",
-    "ko": "두억시니",
-    "en": "Duoksini",
     "categories": [
       "guild"
     ]
   },
   {
     "id": "erebjork",
-    "ko": "에레보크",
-    "en": "Erebjork",
     "categories": [
       "field"
     ]
   },
   {
     "id": "lekrashan",
-    "ko": "레크라샨",
-    "en": "Lekrashan",
     "categories": [
       "field"
     ]
   },
   {
     "id": "shadow",
-    "ko": "검은 그림자",
-    "en": "Black Shadow",
-    "aliases": [
-      "검은그림자"
-    ],
     "retired": true,
     "categories": [
       "field"
@@ -761,11 +684,6 @@
   },
   {
     "id": "puturum",
-    "ko": "고대의 푸투룸",
-    "en": "Ancient Puturum",
-    "aliases": [
-      "푸투룸"
-    ],
     "retired": true,
     "categories": [
       "guild"
@@ -773,8 +691,6 @@
   },
   {
     "id": "kr-125c-10zg-122p-13f4",
-    "ko": "선물상자",
-    "en": "Gift Box",
     "source": "https://www.kr.playblackdesert.com/ko-KR/News/Detail?groupContentNo=16717",
     "start": "2026-12-16T09:00:00+09:00",
     "end": "2026-12-30T05:00:00+09:00",
