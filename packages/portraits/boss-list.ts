@@ -11,6 +11,12 @@ export function validCategories(value: unknown): value is BossCategory[] {
   )
 }
 
+export const bossWeekdays = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const
+export type BossSchedule = {
+  days: (typeof bossWeekdays)[number][]
+  times: string[]
+}
+
 export type Boss = {
   categories?: BossCategory[]
   id: string
@@ -21,6 +27,36 @@ export type Boss = {
   start?: string
   end?: string
   source?: string
+  schedule?: BossSchedule[]
+  mayReplace?: string[]
+}
+
+function validateSchedule(value: unknown) {
+  if (!Array.isArray(value) || value.length > 64) throw Error("Expected a weekly schedule array")
+  const slots = new Set<string>()
+  for (const rule of value) {
+    if (
+      !rule ||
+      Object.keys(rule).some((field) => field !== "days" && field !== "times") ||
+      !Array.isArray(rule.days) ||
+      !rule.days.length ||
+      rule.days.length > 7 ||
+      !Array.isArray(rule.times) ||
+      !rule.times.length ||
+      rule.times.length > 64
+    )
+      throw Error("Each rule requires days and times")
+    for (const day of rule.days) {
+      if (!bossWeekdays.includes(day)) throw Error("Invalid weekday")
+      for (const time of rule.times) {
+        if (typeof time !== "string" || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time))
+          throw Error("Expected HH:mm KST")
+        const slot = `${day} ${time}`
+        if (slots.has(slot)) throw Error("Duplicate boss time")
+        slots.add(slot)
+      }
+    }
+  }
 }
 
 export function nameKey(text: string) {
@@ -49,14 +85,14 @@ export function koreanTime(input: string) {
 
 export function validateBosses(data: unknown): Boss[] {
   if (!Array.isArray(data) || !data.length || data.length > 500) throw Error("Invalid boss list")
-  const keys = new Set<string>(),
+  const byId = new Map<string, Boss>(),
     names = new Map<string, string>()
   for (const b of data) {
     if (
       !b ||
       typeof b.id !== "string" ||
       !/^[a-z][A-Za-z0-9_-]{0,199}$/.test(b.id) ||
-      keys.has(b.id) ||
+      byId.has(b.id) ||
       (b.categories !== undefined &&
         (!validCategories(b.categories) || b.categories.includes("event") !== !!b.start)) ||
       !label(b.ko) ||
@@ -65,7 +101,9 @@ export function validateBosses(data: unknown): Boss[] {
       (b.aliases !== undefined && (!Array.isArray(b.aliases) || b.aliases.length > 10))
     )
       throw Error("Invalid boss")
-    keys.add(b.id)
+    byId.set(b.id, b)
+    if (b.schedule !== undefined) validateSchedule(b.schedule)
+    if (b.retired && b.schedule?.length) throw Error("Retired boss cannot have a schedule")
     for (const s of [b.ko, b.en, ...(b.aliases ?? [])]) {
       if (!label(s)) throw Error("Invalid name")
       const key = nameKey(s)
@@ -93,6 +131,23 @@ export function validateBosses(data: unknown): Boss[] {
         throw Error("Invalid time range")
     }
   }
+  for (const b of data) {
+    if (b.mayReplace === undefined) continue
+    const ids = b.mayReplace
+    if (
+      !Array.isArray(ids) ||
+      !ids.length ||
+      ids.length > data.length ||
+      new Set(ids).size !== ids.length ||
+      b.retired ||
+      b.schedule?.length ||
+      ids.some((id) => {
+        const target = byId.get(id)
+        return !target || target === b || target.retired || target.mayReplace
+      })
+    )
+      throw Error("Invalid conditional boss targets")
+  }
   return data
 }
 
@@ -111,6 +166,8 @@ export function updateBoss(
     start?: string
     end?: string
     source?: string
+    schedule?: string
+    mayReplace?: string
   },
 ) {
   validateBosses(list)
@@ -130,6 +187,7 @@ export function updateBoss(
         id: `kr-${Array.from(nameKey(ko), (s) => s.codePointAt(0)?.toString(36)).join("-")}`,
         ko,
         en: ko,
+        schedule: [],
       }
 
   if (input.category?.trim()) {
@@ -145,6 +203,18 @@ export function updateBoss(
   if (start && end) {
     entry.start = koreanTime(start)
     entry.end = koreanTime(end)
+    // A returning event must not inherit the previous season's alarm times.
+    if (entry.start !== previous?.start || entry.end !== previous?.end) {
+      entry.schedule = []
+      delete entry.mayReplace
+    }
+  }
+  if (input.schedule?.trim()) entry.schedule = JSON.parse(input.schedule)
+  if (input.mayReplace?.trim()) {
+    const ids = JSON.parse(input.mayReplace)
+    entry.schedule ??= []
+    if (Array.isArray(ids) && ids.length === 0) delete entry.mayReplace
+    else entry.mayReplace = ids
   }
   return validateBosses(previous ? list.map((b) => (b === previous ? entry : b)) : [...list, entry])
 }

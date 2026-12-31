@@ -20,7 +20,13 @@ on:
         description: "영어 이름"
         type: string
       source:
-        description: "한국 공식 공지 URL"
+        description: "한국 공식 공지 또는 가이드 URL"
+        type: string
+      schedule:
+        description: '주간 출현 KST [{"days":["mon","wed"],"times":["12:00","18:00"]}] (빈칸 유지, [] 삭제, 기간 변경 시 초기화)'
+        type: string
+      mayReplace:
+        description: '확률로 대체하는 대상 ID ["sangoon","uturi"] (고정 시간과 동시 지정 불가, [] 삭제)'
         type: string
 
 permissions: {}
@@ -53,6 +59,8 @@ jobs:
           BOSS_END: ${{ inputs.end }}
           BOSS_EN: ${{ inputs.en }}
           BOSS_SOURCE: ${{ inputs.source }}
+          BOSS_SCHEDULE: ${{ inputs.schedule }}
+          BOSS_MAY_REPLACE: ${{ inputs.mayReplace }}
         run: node --experimental-strip-types scripts/update-bosses.mjs
       - name: Commit only the list
         run: |
