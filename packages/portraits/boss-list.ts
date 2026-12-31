@@ -1,4 +1,18 @@
+export const bossCategories = ["world", "field", "hunting", "event", "guild"] as const
+export type BossCategory = (typeof bossCategories)[number]
+
+export function validCategories(value: unknown): value is BossCategory[] {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.length <= bossCategories.length &&
+    new Set(value).size === value.length &&
+    value.every((item) => bossCategories.includes(item))
+  )
+}
+
 export type Boss = {
+  categories?: BossCategory[]
   id: string
   ko: string
   en: string
@@ -43,6 +57,8 @@ export function validateBosses(data: unknown): Boss[] {
       typeof b.id !== "string" ||
       !/^[a-z][A-Za-z0-9_-]{0,199}$/.test(b.id) ||
       keys.has(b.id) ||
+      (b.categories !== undefined &&
+        (!validCategories(b.categories) || b.categories.includes("event") !== !!b.start)) ||
       !label(b.ko) ||
       !label(b.en) ||
       (b.retired !== undefined && b.retired !== true) ||
@@ -88,7 +104,14 @@ export function statusOf(b: Boss, now: number) {
 
 export function updateBoss(
   list: Boss[],
-  input: { name: string; en?: string; start?: string; end?: string; source?: string },
+  input: {
+    name: string
+    category?: string
+    en?: string
+    start?: string
+    end?: string
+    source?: string
+  },
 ) {
   validateBosses(list)
   const ko = input.name.trim().normalize("NFKC"),
@@ -109,6 +132,14 @@ export function updateBoss(
         en: ko,
       }
 
+  if (input.category?.trim()) {
+    const categories = input.category.split(",").map((c) => c.trim())
+    if (start && !categories.includes("event")) categories.push("event")
+    if (!validCategories(categories)) throw Error("Invalid boss category")
+    entry.categories = categories
+  } else if (start && !entry.categories) {
+    entry.categories = ["event"]
+  }
   if (input.en?.trim()) entry.en = input.en.trim()
   if (input.source?.trim()) entry.source = input.source.trim()
   if (start && end) {

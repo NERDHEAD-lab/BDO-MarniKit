@@ -5,6 +5,7 @@ const file = "site/bosses.json"
 const env = process.env
 const list = updateBoss(JSON.parse(await readFile(file, "utf8")), {
   name: env.BOSS_NAME ?? "",
+  category: env.BOSS_CATEGORY,
   start: env.BOSS_START,
   end: env.BOSS_END,
   en: env.BOSS_EN,

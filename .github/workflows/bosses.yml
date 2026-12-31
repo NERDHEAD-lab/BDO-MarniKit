@@ -7,6 +7,9 @@ on:
         description: "보스 이름 (한국어)"
         required: true
         type: string
+      category:
+        description: "분류 (world, field, hunting, event, guild 중 쉼표로 구분, 기간 입력 시 event 자동 추가)"
+        type: string
       start:
         description: "시작 KST (YYYY-MM-DD HH:mm, 상시는 빈칸)"
         type: string
@@ -45,6 +48,7 @@ jobs:
       - name: Validate and update
         env:
           BOSS_NAME: ${{ inputs.name }}
+          BOSS_CATEGORY: ${{ inputs.category }}
           BOSS_START: ${{ inputs.start }}
           BOSS_END: ${{ inputs.end }}
           BOSS_EN: ${{ inputs.en }}
