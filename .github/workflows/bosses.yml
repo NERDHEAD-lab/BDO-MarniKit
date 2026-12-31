@@ -7,8 +7,8 @@ on:
         description: "기존 보스 ID (신규 등록은 빈칸)"
         type: string
       name:
-        description: "보스 이름 (한국어)"
-        required: true
+        description: "보스 이름 (모든 입력이 비어 있으면 기존 목록과 이미지만 재배포)"
+        required: false
         type: string
       category:
         description: "분류 (world, field, hunting, event, guild 중 쉼표로 구분, 기간 입력 시 event 자동 추가)"
@@ -59,7 +59,12 @@ jobs:
             git show FETCH_HEAD:i18n/ko.json > site/i18n/ko.json
             git show FETCH_HEAD:i18n/en.json > site/i18n/en.json
           fi
+          mkdir art
+          if git cat-file -e FETCH_HEAD:images; then
+            git archive FETCH_HEAD:images | tar -xf - -C art
+          fi
       - name: Validate and update
+        if: inputs.name != '' || inputs.id != '' || inputs.category != '' || inputs.start != '' || inputs.end != '' || inputs.en != '' || inputs.source != '' || inputs.schedule != '' || inputs.mayReplace != ''
         env:
           BOSS_ID: ${{ inputs.id }}
           BOSS_NAME: ${{ inputs.name }}
@@ -71,7 +76,25 @@ jobs:
           BOSS_SCHEDULE: ${{ inputs.schedule }}
           BOSS_MAY_REPLACE: ${{ inputs.mayReplace }}
         run: node --experimental-strip-types scripts/update-bosses.mjs
-      - name: Commit the catalog and translations together
+      - name: Stage icons, portraits and image manifest
+        run: node --experimental-strip-types scripts/index-boss-images.mjs
+      - name: Verify that all staged images decode at the expected size
+        run: |
+          if ! /usr/bin/python3 -c 'from PIL import Image'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends python3-pil
+          fi
+          /usr/bin/python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          for kind, fmt, size in [('icons', 'PNG', (96, 96)), ('portraits', 'WEBP', (624, 804))]:
+              for path in Path('site/images', kind).iterdir():
+                  with Image.open(path, formats=[fmt]) as image:
+                      if image.size != size or getattr(image, 'is_animated', False):
+                          raise ValueError(path)
+                      image.load()
+          PY
+      - name: Commit the catalog, translations and image manifest together
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -79,9 +102,11 @@ jobs:
           mkdir -p i18n
           cp site/bosses.json bosses.json
           cp site/i18n/ko.json site/i18n/en.json i18n/
-          git add -- bosses.json i18n/ko.json i18n/en.json
+          mkdir -p images
+          cp site/images/manifest.json images/
+          git add -- bosses.json i18n/ko.json i18n/en.json images/manifest.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update boss list and translations"
+            git commit -m "chore: update boss catalog and image index"
             git push origin HEAD:refs/heads/gh-pages
           fi
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
