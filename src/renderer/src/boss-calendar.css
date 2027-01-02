@@ -1,0 +1,473 @@
+.boss-calendar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  --today-bg: #25221f;
+  --coral: #ff7972;
+  --gap: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.boss-calendar header {
+  padding-inline: var(--gap);
+  min-height: 62px;
+}
+.server-clock,
+.week-toolbar,
+.spawn-feature,
+.spawn-bosses,
+.spawn-name {
+  display: flex;
+  align-items: center;
+}
+.server-clock {
+  margin-left: auto;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--hint);
+  margin-right: 10px;
+}
+.server-clock time {
+  color: #e2e4e9;
+  font:
+    500 14px / 1.2 "Segoe UI",
+    sans-serif;
+}
+.server-clock svg {
+  width: 16px;
+  height: 16px;
+}
+.calendar-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px var(--gap) 22px;
+}
+.next-spawn {
+  position: relative;
+  background: #1c1f24;
+  border: 1px solid #383b41;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 16px 24px 18px;
+  gap: clamp(20px, 2.3vw, 42px);
+  flex: none;
+}
+.next-spawn small {
+  display: block;
+  font-size: 12px;
+  color: #b9bdc5;
+  margin-bottom: 4px;
+}
+.spawn-when {
+  padding-right: clamp(18px, 2.2vw, 36px);
+  border-right: 1px solid #404247;
+  white-space: nowrap;
+}
+.spawn-when strong {
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+.spawn-when small {
+  color: var(--gold);
+  font-weight: 600;
+}
+.spawn-bosses {
+  gap: clamp(18px, 2.5vw, 48px);
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.spawn-feature {
+  gap: 12px;
+  min-width: 0;
+}
+.spawn-feature img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: 7px;
+  border: 1px solid #ffffff26;
+}
+.spawn-feature strong {
+  font-size: 20px;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.spawn-remaining {
+  text-align: right;
+  margin-left: auto;
+}
+.spawn-remaining time {
+  color: var(--gold);
+  font:
+    600 32px / 1 "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.015em;
+  font-variant-numeric: tabular-nums;
+}
+.spawn-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #3c3d40;
+}
+.spawn-track span {
+  background: #dbb477;
+  display: block;
+  height: 100%;
+}
+.week-toolbar {
+  gap: 4px;
+  padding: 17px 0 13px;
+}
+.week-toolbar h2 {
+  font-size: 17px;
+  letter-spacing: -0.035em;
+  margin-right: auto;
+}
+.week-toolbar button {
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  color: #c4c8cf;
+}
+.week-toolbar button:hover {
+  background: #2a2e34;
+}
+.week-toolbar .secondary {
+  padding-inline: 14px;
+  width: auto;
+  margin-right: 7px;
+  font-size: 12px;
+}
+.week-grid {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid #32353b;
+  border-radius: 7px;
+  background: #16191e;
+}
+.week-grid table {
+  border-spacing: 0;
+  width: 100%;
+  height: 100%;
+  table-layout: fixed;
+}
+.week-grid th,
+.week-grid td {
+  padding: 2px 0;
+  text-align: center;
+  border-bottom: 1px solid #2d3036;
+  border-left: 1px solid #2a2d33;
+}
+.week-grid th:where(:first-child) {
+  width: 78px;
+  border-left: none;
+}
+.week-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #202329;
+  font-weight: 500;
+  color: #b7bbc4;
+  height: 44px;
+  font-size: 13px;
+}
+.week-grid thead b {
+  margin-left: 5px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 25px;
+  height: 25px;
+  font:
+    600 15px "Segoe UI",
+    sans-serif;
+  color: #eceef3;
+}
+.week-grid thead th[aria-current] {
+  color: var(--gold);
+  background: #352f27;
+  font-weight: 700;
+}
+.week-grid thead th[aria-current] b {
+  background: var(--gold);
+  color: #241b0e;
+  border-radius: 50%;
+}
+.week-grid tbody th {
+  font:
+    500 13px "Segoe UI",
+    sans-serif;
+  background: #191c21;
+  color: #bdc0c8;
+  letter-spacing: 0.01em;
+}
+.week-grid tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.week-grid .current-day {
+  background: var(--today-bg);
+}
+.week-grid td[data-next] {
+  background: #413523;
+  box-shadow: inset 0 0 0 1px #e8bd79;
+}
+.spawn-names {
+  width: fit-content;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+  padding: 0 4px;
+}
+.spawn-name {
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: #e6e7ec;
+  min-width: 0;
+  width: 92px;
+  max-width: 100%;
+}
+.spawn-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spawn-name:lang(en) {
+  font-family: "Segoe UI", sans-serif;
+  width: 118px;
+}
+.week-grid td[data-next] .spawn-name {
+  color: #ffdc9d;
+  font-weight: 700;
+}
+.spawn-name img {
+  height: 19px;
+  width: 19px;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: 50%;
+  flex: none;
+}
+.week-grid td[data-past] .spawn-name {
+  color: #979da8;
+}
+:where(.week-grid td[data-past]) .spawn-name img {
+  filter: saturate(0.5);
+  opacity: 0.66;
+}
+.calendar-now {
+  height: 24px;
+}
+.week-grid tr.calendar-now th {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--coral);
+  background: #301f21;
+}
+.calendar-now td {
+  position: relative;
+  background-image: linear-gradient(#ea797259, #ea797259);
+  background-size: 100% 1px;
+  background-position: center var(--line-y);
+  background-repeat: no-repeat;
+}
+.now-line {
+  position: absolute;
+  height: 2px;
+  background: var(--coral);
+  left: 0;
+  right: 0;
+  top: calc(var(--line-y) - 1px);
+}
+.week-grid tr:not(.calendar-now):hover td:not([data-next]) {
+  background-color: #ffffff08;
+}
+.now-line::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  border-radius: 50%;
+  background: inherit;
+}
+@media (max-width: 1220px) {
+  .boss-calendar {
+    --gap: 17px;
+  }
+  .spawn-feature img {
+    width: 46px;
+    height: 46px;
+  }
+  .spawn-feature strong {
+    font-size: 17px;
+  }
+  .week-grid th:first-child {
+    width: 62px;
+  }
+  .spawn-name {
+    width: 84px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .spawn-name:lang(en) {
+    width: 100px;
+    gap: 4px;
+    font-size: 11.5px;
+  }
+  .spawn-names {
+    padding-inline: 1px;
+  }
+  .next-spawn {
+    gap: 18px;
+    padding: 14px 18px;
+  }
+  .spawn-remaining time {
+    font-size: 27px;
+  }
+}
+@media (max-height: 900px) {
+  .calendar-content {
+    padding-block: 12px 14px;
+  }
+  .week-toolbar {
+    padding: 10px 0;
+  }
+  .next-spawn {
+    padding-block: 10px 12px;
+  }
+}
+@media (max-height: 850px) {
+  .boss-calendar header {
+    min-height: 54px;
+  }
+  .week-grid thead th {
+    height: 36px;
+  }
+  .spawn-feature img {
+    width: 44px;
+    height: 44px;
+  }
+  .spawn-name img {
+    width: 16px;
+    height: 16px;
+  }
+  .spawn-name {
+    font-size: 12px;
+  }
+  .spawn-names {
+    gap: 1px;
+  }
+  .week-grid td,
+  .week-grid tbody th {
+    padding-block: 1px;
+  }
+  .calendar-now {
+    height: 19px;
+  }
+}
+@media (max-width: 1000px) {
+  .boss-calendar {
+    --gap: 12px;
+  }
+  .next-spawn {
+    gap: 12px;
+    padding-inline: 12px;
+  }
+  .spawn-bosses,
+  .spawn-feature {
+    gap: 9px;
+  }
+  .spawn-feature img {
+    height: 34px;
+    width: 34px;
+  }
+  .spawn-when strong,
+  .spawn-feature strong {
+    font-size: 15px;
+  }
+  .spawn-when {
+    padding-right: 10px;
+  }
+  .spawn-remaining time {
+    font-size: 23px;
+  }
+  .week-grid th:first-child {
+    width: 50px;
+  }
+  .spawn-name,
+  .spawn-name:lang(en) {
+    width: auto;
+    justify-content: center;
+  }
+  .spawn-name:lang(en) {
+    font-size: 11px;
+    letter-spacing: -0.035em;
+  }
+  .spawn-name img {
+    display: none;
+  }
+  .week-grid thead b {
+    margin-left: 1px;
+  }
+  .server-clock {
+    margin-right: 2px;
+  }
+}
+@media (max-height: 680px) {
+  .week-grid td,
+  .week-grid tbody th {
+    padding-block: 0;
+  }
+  .week-grid thead th {
+    height: 30px;
+  }
+  .week-grid tbody th {
+    line-height: 14px;
+    font-size: 12px;
+  }
+  .spawn-name img {
+    display: none;
+  }
+  .spawn-name,
+  .spawn-name:lang(en) {
+    width: auto;
+    justify-content: center;
+    font-size: 11px;
+    line-height: 12px;
+  }
+  .boss-calendar header {
+    min-height: 46px;
+  }
+  .week-toolbar {
+    padding: 6px 0;
+  }
+  .week-toolbar h2 {
+    font-size: 14px;
+  }
+  .calendar-content {
+    padding-block: 6px;
+  }
+  .next-spawn {
+    padding-block: 6px 8px;
+  }
+  .spawn-when small,
+  .spawn-remaining small {
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "kzarka": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/WIKI/ba497c9105920210517105704574.png",
+    "crop": {
+      "x": 0.64,
+      "y": 1,
+      "zoom": 1.13
+    }
+  },
+  "nouver": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/WIKI/2937e0afe1c20210517105727749.png",
+    "crop": {
+      "x": 0.678,
+      "y": 0.38,
+      "zoom": 1.32
+    }
+  },
+  "karanda": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/WIKI/1bc23275bbc20210517105748807.png",
+    "crop": {
+      "x": 0.533,
+      "y": 0.083,
+      "zoom": 1.16
+    }
+  },
+  "kutum": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/WIKI/7d4ab05d9b220190522212803305.png",
+    "crop": {
+      "x": 0.552,
+      "y": 0.936,
+      "zoom": 1.27
+    }
+  },
+  "offin": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/WIKI/11cf99887b420190522212920381.png",
+    "crop": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1
+    }
+  },
+  "garmoth": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/WIKI/e6ed4d8ac1a20190522212945736.png",
+    "crop": {
+      "x": 0.84,
+      "y": 0.57,
+      "zoom": 1.32
+    }
+  },
+  "vell": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/WIKI/a1d00e99d1b20190523170406788.png",
+    "crop": {
+      "x": 0.18,
+      "y": 0.38,
+      "zoom": 1.35
+    }
+  },
+  "rawr": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/9950016455c20220715120745480.png",
+    "crop": {
+      "x": 0.369,
+      "y": 0.46,
+      "zoom": 1.12
+    }
+  },
+  "quint": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/WIKI/3057f55b26e20190522212833098.png",
+    "crop": {
+      "x": 0.535,
+      "y": 0.25,
+      "zoom": 1.15
+    }
+  },
+  "muraka": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/WIKI/d9d16cd5f3520190522212908674.png",
+    "crop": {
+      "x": 0.576,
+      "y": 0.052,
+      "zoom": 1.55
+    },
+    "brightness": 1.48
+  },
+  "sangoon": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/News/4a21f84b40a20240806210800694.png",
+    "crop": {
+      "x": 0.322,
+      "y": 0.13,
+      "zoom": 1.18
+    }
+  },
+  "goldenPig": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/News/2f27d31ed5a20240806210809071.png",
+    "crop": {
+      "x": 0.57,
+      "y": 0.23,
+      "zoom": 1.13
+    }
+  },
+  "uturi": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/News/b97c53b083520240806210750769.png",
+    "crop": {
+      "x": 0.745,
+      "y": 0.5,
+      "zoom": 1.23
+    }
+  },
+  "bulgasal": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/News/41fa27ac10120240806210739812.png",
+    "crop": {
+      "x": 0.622,
+      "y": 0.055,
+      "zoom": 1.25
+    }
+  },
+  "blackPhoenix": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/c7c48c2e52520260725182411833.png",
+    "crop": {
+      "x": 0.451,
+      "y": 0.322,
+      "zoom": 2.18
+    }
+  },
+  "redNose": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/eae73fb59c120210427184832536.png",
+    "crop": {
+      "x": 0.57,
+      "y": 0.07,
+      "zoom": 1.6
+    },
+    "brightness": 1.48
+  },
+  "begg": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/c90bf4cadec20210427182903065.png",
+    "crop": {
+      "x": 0.46,
+      "y": 0.03,
+      "zoom": 1.6
+    },
+    "brightness": 1.48
+  },
+  "mudster": {
+    "url": "https://s1.pearlcdn.com/alpha/Upload/WIKI/c7c5b1e47e120191224122632966.png",
+    "crop": {
+      "x": 0.391,
+      "y": 0.24,
+      "zoom": 1.32
+    }
+  },
+  "tree": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/d2b5226e9ff20210427201521061.png",
+    "crop": {
+      "x": 0.48,
+      "y": 0.35,
+      "zoom": 1.33
+    },
+    "brightness": 1.48
+  },
+  "katzvariak": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/WIKI/92b5dedaa7620190523170355271.png",
+    "sourceRect": [
+      0,
+      0,
+      373,
+      480
+    ]
+  },
+  "khan": {
+    "url": "https://s1.pearlcdn.com/NAEU/Upload/WIKI/2e03ca96c1220230207144557710.jpg",
+    "crop": {
+      "x": 0.586,
+      "y": 0.12,
+      "zoom": 1.12
+    }
+  },
+  "ferrid": {
+    "url": "https://s1.pearlcdn.com/alpha/Upload/WIKI/45eefd978d220191224122559607.png",
+    "crop": {
+      "x": 0.53,
+      "y": 0.56,
+      "zoom": 1.17
+    }
+  },
+  "org": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/WIKI/e8f8c71361820260325095017838.jpg",
+    "crop": {
+      "x": 0.49,
+      "y": 0.18,
+      "zoom": 1.1
+    }
+  },
+  "moghulis": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/WIKI/4083b1bcbce20260325095026719.jpg",
+    "crop": {
+      "x": 0.514,
+      "y": 0.35,
+      "zoom": 1.1
+    }
+  },
+  "gumiho": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/c856ac308d520250612152349077.jpg",
+    "crop": {
+      "x": 0.39,
+      "y": 0.31,
+      "zoom": 1.15
+    }
+  },
+  "duoksini": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/37802da373220260507214814522.png",
+    "crop": {
+      "x": 0.21,
+      "y": 0.07,
+      "zoom": 1.13
+    }
+  },
+  "erebjork": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/bbc52ca8d7820211222173658725.jpg",
+    "crop": {
+      "x": 0.722,
+      "y": 0.05,
+      "zoom": 1.58
+    }
+  },
+  "lekrashan": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/03e2398134420200825194938356.jpg",
+    "crop": {
+      "x": 0.318,
+      "y": 0.23,
+      "zoom": 1.21
+    }
+  },
+  "shadow": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/29387e2ed0f20201022183435815.png",
+    "crop": {
+      "x": 0.45,
+      "y": 0.518,
+      "zoom": 1.47
+    },
+    "brightness": 1.48
+  },
+  "puturum": {
+    "url": "https://s1.pearlcdn.com/KR/Upload/News/f85310e276520201202091413370.png",
+    "crop": {
+      "x": 0.553,
+      "y": 0.58,
+      "zoom": 1.71
+    }
+  },
+  "kr-125c-10zg-122p-13f4": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/news/2026/12/14/d4ffcea0c3b20261214153157283.jpg",
+    "crop": {
+      "x": 0.77,
+      "y": 0.76,
+      "zoom": 1.03
+    }
+  },
+  "blueWhale": {
+    "url": "https://static.pearlcdn.com/files/portal/bdo_kr/news/2026/10/16/f4e6d44aa4d20261016171937921.jpg",
+    "sourceRect": [
+      362,
+      0,
+      272,
+      350
+    ]
+  },
+  "khalk": {
+    "url": "https://s1.pearlcdn.com/DEV/Upload/UpdateHistory/1c8058d8b8e20190526234251915.jpg",
+    "sourceRect": [
+      438,
+      54,
+      624,
+      804
+    ]
+  }
+}

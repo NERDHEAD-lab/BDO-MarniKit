@@ -1,0 +1,41 @@
+appId: app.marnikit.desktop
+productName: MarniKit
+directories:
+  output: release
+files:
+  - out/**/*
+  - assets/icons/MarniKit.ico
+  - assets/sounds/ding-dong.wav
+  - "!**/*.map"
+extraFiles:
+  - THIRD_PARTY_NOTICES.txt
+asar: true
+publish:
+  provider: github
+  owner: NERDHEAD-lab
+  repo: BDO-MarniKit
+  tagNamePrefix: ""
+  releaseType: release
+electronDist: node_modules/electron/dist
+electronLanguages: [ko, en-US]
+win:
+  icon: assets/icons/MarniKit.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: ${productName}-Setup-${version}-${arch}.${ext}
+nsis:
+  # Preserve the identifier generated from app.marnikit.desktop for existing installs.
+  guid: d8e8d66b-2a7c-5a1d-851a-6b8578d3490f
+  include: build/installer.nsh
+  installerHeader: build/art/header.bmp
+  installerSidebar: build/art/sidebar.bmp
+  uninstallerSidebar: build/art/sidebar.bmp
+  installerLanguages: [en_US, ko_KR]
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  runAfterFinish: false

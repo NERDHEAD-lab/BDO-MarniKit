@@ -1,0 +1,15 @@
+{
+  "name": "@marnikit/portraits",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./boss-art": "./boss-art.ts",
+    "./boss-feed": "./boss-feed.ts",
+    "./favicon": "./favicon.ts"
+  },
+  "dependencies": {
+    "@zip.js/zip.js": "^2.31.0"
+  }
+}

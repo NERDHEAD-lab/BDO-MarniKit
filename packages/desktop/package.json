@@ -1,0 +1,13 @@
+{
+  "name": "@marnikit/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./notification": "./notification.ts",
+    "./storage": "./storage.ts",
+    "./tones": "./tones.ts",
+    "./updates": "./updates.ts"
+  }
+}
