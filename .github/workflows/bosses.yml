@@ -1,13 +1,15 @@
 name: Update boss list
 
 on:
+  schedule:
+    - cron: "20 19 * * 0" # Monday 04:20 KST
   workflow_dispatch:
     inputs:
       id:
         description: "기존 보스 ID (신규 등록은 빈칸)"
         type: string
       name:
-        description: "보스 이름 (모든 입력이 비어 있으면 기존 목록과 이미지만 재배포)"
+        description: "보스 이름 (모든 입력이 비어 있으면 만료 정리 후 재배포)"
         required: false
         type: string
       category:
@@ -31,6 +33,9 @@ on:
       mayReplace:
         description: '확률로 대체하는 대상 ID ["sangoon","uturi"] (고정 시간과 동시 지정 불가, [] 삭제)'
         type: string
+      resources:
+        description: '직업·문구 갱신 JSON (선택) {"classes":[{"code":0,"ko":"워리어","en":"Warrior"}],"messages":{"vell":{"ko":{"theme":"대양의","spawn":"벨이 출현합니다."},"en":{"theme":"at sea","spawn":"Vell rises."}}}}'
+        type: string
 
 permissions: {}
 concurrency:
@@ -49,22 +54,49 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
+      - name: Test feed updates and expiry on synthetic data
+        run: node --test scripts/stage-public-data.test.mjs scripts/expire-bosses.test.mjs
       - name: Read latest list
         run: |
-          git fetch --depth=1 origin refs/heads/gh-pages
+          # The gh-pages history distinguishes a first publication from deleted feeds.
+          git fetch --no-tags origin refs/heads/gh-pages
+          git ls-tree -r FETCH_HEAD > "$RUNNER_TEMP/pages-tree"
+          if grep -Eq '^(120000|160000) ' "$RUNNER_TEMP/pages-tree"; then
+            echo "Unexpected symlink or gitlink in gh-pages" >&2
+            exit 1
+          fi
+          # Keep the deployment directory separate from tracked branch content.
+          if git cat-file -e FETCH_HEAD:site 2>/dev/null; then exit 1; fi
           mkdir site
+          for file in classes.json boss-messages.json; do
+            if git cat-file -e "FETCH_HEAD:$file" 2>/dev/null; then
+              git show "FETCH_HEAD:$file" > "site/$file"
+            fi
+          done
           git show FETCH_HEAD:bosses.json > site/bosses.json
           if git cat-file -e FETCH_HEAD:i18n; then
             mkdir site/i18n
             git show FETCH_HEAD:i18n/ko.json > site/i18n/ko.json
             git show FETCH_HEAD:i18n/en.json > site/i18n/en.json
           fi
+          previous=$(git rev-list -1 FETCH_HEAD -- classes.json boss-messages.json)
+          if [ -z "$previous" ]; then
+            # The default branch checkout may be shallow, but the history used to seed must be complete.
+            shallow=$(git rev-parse --git-path shallow)
+            if [ -s "$shallow" ]; then
+              git rev-list FETCH_HEAD > "$RUNNER_TEMP/pages-commits"
+              if grep -Fxf "$shallow" "$RUNNER_TEMP/pages-commits"; then exit 1; fi
+            fi
+            node scripts/stage-public-data.mjs --prepare --seed
+          else
+            node scripts/stage-public-data.mjs --prepare
+          fi
           mkdir art
           if git cat-file -e FETCH_HEAD:images; then
             git archive FETCH_HEAD:images | tar -xf - -C art
           fi
       - name: Validate and update
-        if: inputs.name != '' || inputs.id != '' || inputs.category != '' || inputs.start != '' || inputs.end != '' || inputs.en != '' || inputs.source != '' || inputs.schedule != '' || inputs.mayReplace != ''
+        if: github.event_name == 'workflow_dispatch' && (inputs.name != '' || inputs.id != '' || inputs.category != '' || inputs.start != '' || inputs.end != '' || inputs.en != '' || inputs.source != '' || inputs.schedule != '' || inputs.mayReplace != '')
         env:
           BOSS_ID: ${{ inputs.id }}
           BOSS_NAME: ${{ inputs.name }}
@@ -78,6 +110,12 @@ jobs:
         run: node --experimental-strip-types scripts/update-bosses.mjs
       - name: Stage icons, portraits and image manifest
         run: node --experimental-strip-types scripts/index-boss-images.mjs
+      - name: Stage class names and boss announcements
+        env:
+          PUBLIC_RESOURCES: ${{ inputs.resources }}
+        run: node scripts/stage-public-data.mjs
+      - name: Archive events at least 30 days past their exclusive end
+        run: node scripts/expire-bosses.mjs site > "$RUNNER_TEMP/expired-images"
       - name: Verify that all staged images decode at the expected size
         run: |
           if ! /usr/bin/python3 -c 'from PIL import Image'; then
@@ -94,21 +132,31 @@ jobs:
                           raise ValueError(path)
                       image.load()
           PY
-      - name: Commit the catalog, translations and image manifest together
+      - name: Commit the validated Pages feeds and expired image removals together
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --detach FETCH_HEAD
-          mkdir -p i18n
-          cp site/bosses.json bosses.json
-          cp site/i18n/ko.json site/i18n/en.json i18n/
-          mkdir -p images
-          cp site/images/manifest.json images/
-          git add -- bosses.json i18n/ko.json i18n/en.json images/manifest.json
+          for dir in i18n images; do
+            test ! -L "$dir"
+            mkdir -p "$dir"
+          done
+          for file in bosses.json classes.json boss-messages.json i18n/ko.json i18n/en.json images/manifest.json; do
+            test ! -L "$file"
+            cp -T "site/$file" "$file"
+            git add -- "$file"
+          done
+          while IFS= read -r file; do
+            [[ "$file" =~ ^images/(icons/[a-z][a-zA-Z0-9_-]{0,199}\.png|portraits/[a-z][a-zA-Z0-9_-]{0,199}\.webp)$ ]] || exit 1
+            git rm -- "$file"
+          done < "$RUNNER_TEMP/expired-images"
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update boss catalog and image index"
+            git commit -m "chore: update public game data"
             git push origin HEAD:refs/heads/gh-pages
           fi
+          # A new direct gh-pages edit also invalidates a no-change deployment.
+          latest=$(git ls-remote --exit-code origin refs/heads/gh-pages)
+          test "${latest%%[[:space:]]*}" = "$(git rev-parse HEAD)"
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: site
