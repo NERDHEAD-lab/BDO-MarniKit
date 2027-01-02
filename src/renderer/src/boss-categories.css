@@ -1,0 +1,105 @@
+.boss-jumps {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.boss-jumps button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 13px;
+  color: #c6cbd2;
+  border: 1px solid transparent;
+  border-radius: 5px;
+}
+.boss-jumps small {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #a1a9b4;
+}
+.boss-jumps button:hover {
+  background: #20242a;
+}
+.boss-jumps button[aria-current="location"] {
+  color: var(--gold);
+  border-color: #856a40;
+  background: #322a1e;
+}
+.boss-jumps button[aria-current="location"] small {
+  color: inherit;
+}
+.mapping > .boss-jumps {
+  flex: none;
+}
+.mapping:has(> .boss-sections) {
+  padding-bottom: 0;
+}
+.mapping > .boss-sections {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-color: #434852 transparent;
+  padding: 0 12px 24px 0;
+  margin-right: -12px;
+}
+.boss-section + .boss-section {
+  margin-top: 26px;
+}
+.boss-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #e1e4ea;
+}
+.boss-heading::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+.resource-rule-grid {
+  display: contents;
+}
+.resource-tags .boss-jumps,
+.resource-tags .boss-sections {
+  grid-column: 1 / -1;
+}
+.resource-tags .boss-jumps {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  align-self: start;
+  background: #1d2026;
+  padding-block: 6px;
+  gap: 3px;
+}
+.resource-tags .boss-jumps button {
+  font-size: 12px;
+  gap: 5px;
+  padding: 5px 7px;
+}
+.resource-tags .boss-heading {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.resource-tags .boss-section + .boss-section {
+  margin-top: 17px;
+}
+.resource-tags .boss-section .resource-rule-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(var(--resource-cols, 3), minmax(0, 1fr));
+}
+.boss-section[data-current="true"] > .boss-heading {
+  color: var(--gold);
+}

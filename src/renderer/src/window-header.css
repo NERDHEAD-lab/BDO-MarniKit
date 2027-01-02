@@ -1,0 +1,61 @@
+/* The window owns the top row. Page toolbars below it never take part in native dragging. */
+.window-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #15171b;
+  border-bottom: 1px solid var(--line);
+}
+.studio:not(:has(dialog[open])) .window-header {
+  app-region: drag;
+}
+.toggle-sidebar {
+  app-region: no-drag;
+  margin-left: 18px;
+  width: 32px;
+  height: 30px;
+  color: #bcc1c9;
+}
+.toggle-sidebar:hover {
+  background: #30343c;
+  color: white;
+}
+.toggle-sidebar:focus-visible {
+  outline-offset: -1px;
+}
+.window-controls {
+  display: flex;
+  align-self: stretch;
+  color: #c5c9d1;
+}
+.window-controls,
+.window-controls button {
+  app-region: no-drag;
+}
+.window-controls button {
+  width: 46px;
+  padding: 0;
+  border-radius: 0;
+  cursor: default;
+}
+.window-controls svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.window-controls button:hover {
+  color: white;
+  background: #30343c;
+}
+.window-controls .window-close:hover {
+  background: #c42b36;
+}
+.window-controls button:active {
+  opacity: 0.75;
+}
+.window-controls button:focus-visible {
+  outline-offset: -3px;
+}

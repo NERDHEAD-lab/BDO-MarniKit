@@ -1,0 +1,465 @@
+.alarm-trigger[data-enabled="true"] {
+  color: var(--gold);
+  border-color: #8f7148;
+}
+.boss-alerts {
+  width: min(878px, 96vw);
+  max-width: 96vw;
+  max-height: calc(100dvh - 36px);
+  padding: 0;
+  color: inherit;
+  background: #191c21;
+  border: 1px solid #434750;
+  border-radius: 10px;
+  box-shadow: 0 18px 72px #000b;
+  font-size: 14px;
+  --inset: 24px;
+}
+.boss-alerts::backdrop {
+  background: #05070bbd;
+}
+.boss-alerts[open] {
+  display: flex;
+  flex-direction: column;
+}
+.boss-alerts .settings-head {
+  gap: 18px;
+}
+:where(.boss-alerts) .settings-head button {
+  padding: 7px;
+  color: #c2c5cf;
+}
+.boss-alerts .settings-head,
+.alarm-footer {
+  flex: none;
+}
+.boss-alerts label,
+.alarm-line,
+.alarm-footer,
+.alarm-add-time,
+.alarm-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.boss-alerts label {
+  cursor: pointer;
+  color: #c9cdd4;
+  font-size: 13px;
+}
+.boss-alerts input[type="checkbox"] {
+  cursor: pointer;
+  margin: 0;
+}
+.alarm-enable {
+  margin-right: auto;
+}
+.alarm-enable input {
+  appearance: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 12px;
+  background: #484d57;
+  display: grid;
+  padding: 3px;
+}
+.alarm-enable input:checked {
+  background: var(--gold);
+}
+.alarm-enable input::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e2e5e9;
+}
+.alarm-enable input:checked::after {
+  background: #322619;
+  justify-self: end;
+}
+.alarm-columns {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1.13fr 1fr;
+  padding-block: 18px 22px;
+  min-height: 0;
+}
+.alarm-columns section {
+  padding-inline: var(--inset);
+  min-width: 0;
+}
+.alarm-columns section + section {
+  border-left: 1px solid #34383f;
+}
+.alarm-line {
+  justify-content: space-between;
+  margin-bottom: 10px;
+  min-height: 28px;
+}
+.alarm-line h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.alarm-line small,
+.alarm-range small {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--hint);
+}
+.alarm-line :where(h3) small {
+  color: var(--gold);
+  margin-left: 6px;
+  font-size: 13px;
+}
+.alarm-bosses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 9px;
+}
+.alarm-columns button[aria-pressed] {
+  border: 1px solid #393e47;
+  background: #20242b;
+  color: #cdd1d9;
+  font-size: 13px;
+}
+.alarm-columns button[aria-pressed]:hover {
+  border-color: #858893;
+}
+.alarm-columns button[aria-pressed="true"] {
+  color: #ffdb9e;
+  border-color: #a38251;
+  background: #352c20;
+}
+.alarm-bosses [data-boss] {
+  min-height: 44px;
+  text-align: left;
+  justify-content: start;
+  padding: 4px 9px 4px 4px;
+  overflow-wrap: anywhere;
+}
+.alarm-bosses img {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex: none;
+}
+.alarm-bosses small {
+  display: block;
+  color: var(--hint);
+  font-size: 11px;
+  line-height: 1.2;
+}
+.alarm-bosses :where([data-boss]) svg:where(:last-child) {
+  margin-left: auto;
+  color: var(--gold);
+  stroke-width: 2.4;
+  width: 16px;
+}
+.alarm-times {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.alarm-times:lang(en) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.alarm-times button,
+.alarm-days button {
+  padding: 6px 2px;
+  min-height: 35px;
+  gap: 2px;
+}
+.alarm-times svg {
+  width: 13px;
+}
+.alarm-add-time {
+  margin-top: 10px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #c1c5cd;
+}
+.alarm-add-time input[type="text"] {
+  width: 94px;
+}
+.alarm-add-time button {
+  margin-left: auto;
+}
+.alarm-mute {
+  margin-top: 22px;
+  padding-top: 19px;
+  border-top: 1px solid #34383f;
+}
+.alarm-days {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.alarm-days button[aria-pressed="true"] {
+  background: #402b2b;
+  color: #ffbdb3;
+  border-color: #995f59;
+  text-decoration: line-through;
+}
+.alarm-hours {
+  margin: 16px 0 4px;
+  font-size: 13px;
+}
+.alarm-hours strong {
+  font-weight: 500;
+  color: #d1d5db;
+}
+.alarm-range {
+  margin-top: 6px;
+}
+.alarm-clock {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: #14161a;
+  border: 1px solid #3c4048;
+  border-radius: 5px;
+  padding: 2px 4px 2px 9px;
+  gap: 6px;
+}
+.alarm-clock::after {
+  content: ":";
+  position: absolute;
+  right: 36px;
+  color: #b7bdc9;
+  pointer-events: none;
+}
+.alarm-clock + .alarm-clock {
+  margin-left: 17px;
+}
+.alarm-clock + .alarm-clock::before {
+  content: "–";
+  position: absolute;
+  left: -18px;
+  color: var(--hint);
+}
+.alarm-clock svg {
+  color: var(--hint);
+  width: 14px;
+}
+.studio .alarm-clock select {
+  appearance: none;
+  width: 28px;
+  height: 29px;
+  border: none;
+  padding: 0;
+  background: #14161a;
+  font-size: 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.studio .alarm-clock select:hover {
+  background: #32353b;
+}
+.alarm-range small {
+  white-space: nowrap;
+}
+.alarm-range button {
+  padding: 6px;
+  color: var(--hint);
+  margin-left: auto;
+}
+.alarm-range svg {
+  width: 16px;
+}
+.alarm-range button:where(:hover) {
+  color: #ffbdb3;
+}
+.alarm-footer {
+  padding: 14px var(--inset);
+  border-top: 1px solid #34383f;
+  gap: 12px;
+}
+.alarm-footer span {
+  margin-left: auto;
+  font-size: 12px;
+  color: #ecbf9f;
+}
+.alarm-footer button {
+  padding: 8px 14px;
+}
+.alarm-footer .primary {
+  min-width: 80px;
+}
+@media (max-width: 930px), (max-height: 710px) {
+  .boss-alerts {
+    --inset: 16px;
+  }
+  .boss-alerts .settings-head,
+  .alarm-footer {
+    padding: 9px var(--inset);
+  }
+  .alarm-columns {
+    padding-block: 10px 14px;
+  }
+  .alarm-bosses {
+    gap: 4px 6px;
+  }
+  .alarm-bosses [data-boss] {
+    min-height: 37px;
+    padding-block: 3px;
+    gap: 7px;
+  }
+  .alarm-bosses img {
+    width: 29px;
+    height: 29px;
+  }
+  .alarm-line {
+    margin-bottom: 6px;
+  }
+  .alarm-hours {
+    margin-top: 10px;
+  }
+  .alarm-mute {
+    padding-top: 10px;
+    margin-top: 12px;
+  }
+  .alarm-range {
+    gap: 6px;
+  }
+  .alarm-clock + .alarm-clock::before {
+    left: -17px;
+  }
+}
+@media (max-height: 580px) {
+  .alarm-columns {
+    padding-block: 6px 9px;
+  }
+  .alarm-line {
+    margin-bottom: 4px;
+  }
+  .alarm-times {
+    gap: 4px;
+  }
+  .alarm-times button,
+  .alarm-days button {
+    min-height: 31px;
+    padding-block: 4px;
+  }
+  .alarm-mute {
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+  .alarm-hours {
+    margin-top: 5px;
+  }
+  .alarm-range {
+    margin-top: 4px;
+  }
+  .alarm-add-time {
+    margin-top: 6px;
+  }
+}
+
+.boss-choice {
+  display: flex;
+  min-width: 0;
+  position: relative;
+}
+.boss-choice [data-boss] {
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+.boss-choice [data-boss][aria-pressed="true"] {
+  border-radius: 6px 0 0 6px;
+  border-right: 0;
+}
+.boss-choice .tune-boss {
+  background: #352c20;
+  border: 1px solid #a38251;
+  border-radius: 0 6px 6px 0;
+  border-left-color: #756042;
+  width: 34px;
+  flex: none;
+  color: #c3b39b;
+}
+.tune-boss svg {
+  width: 16px;
+}
+.tune-boss[data-override] {
+  color: var(--gold);
+  background: #53402a;
+}
+.tune-boss[data-override]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+.tune-boss:hover,
+.tune-boss[aria-expanded="true"] {
+  background: var(--gold);
+  color: #281c0d;
+}
+.boss-choice[data-focused] {
+  box-shadow: 0 0 0 1px var(--gold);
+  border-radius: 6px;
+}
+.scope-title {
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  min-height: 36px;
+}
+.scope-back {
+  color: var(--gold);
+  padding: 2px;
+}
+.alarm-line .reset-timing {
+  font-size: 12px;
+}
+.mute-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mute-tabs button {
+  padding: 5px 2px;
+  gap: 5px;
+  min-height: 32px;
+}
+.mute-tabs b {
+  font:
+    600 12px "Segoe UI",
+    sans-serif;
+}
+.quiet-row + .quiet-row:has(.alarm-days) {
+  border-top: 1px solid #393d43;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.quiet-row .alarm-days {
+  margin-bottom: 6px;
+}
+@media (max-width: 940px) {
+  .boss-choice [data-boss] {
+    font-size: 12px;
+    padding-right: 4px;
+    gap: 4px;
+  }
+  .boss-choice .tune-boss {
+    width: 29px;
+  }
+  .boss-choice [data-boss] svg:last-child {
+    display: none;
+  }
+  .alarm-bosses img {
+    width: 27px;
+    height: 27px;
+  }
+}

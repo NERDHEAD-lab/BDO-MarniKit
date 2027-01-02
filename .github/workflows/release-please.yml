@@ -1,0 +1,81 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "기존 릴리스에 설치 파일을 다시 올릴 때 버전 태그 입력"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref_name == github.event.repository.default_branch && !inputs.tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        id: release
+        with:
+          token: ${{ github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  windows:
+    needs: release
+    if: >-
+      always() && !cancelled() &&
+      github.ref_name == github.event.repository.default_branch &&
+      (needs.release.outputs.created == 'true' || inputs.tag != '')
+    runs-on: windows-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.release.outputs.tag || inputs.tag }}
+    steps:
+      - name: Check release tag
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ($env:TAG -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Expected a version tag' }
+          gh release view "$env:TAG" --repo "$env:GITHUB_REPOSITORY" --json tagName
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: refs/tags/${{ env.TAG }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Upload the Windows installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $file = "release/MarniKit-Setup-$($env:TAG)-x64.exe"
+          if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw 'Installer version mismatch' }
+          $meta = "release/latest.yml"
+          if (!(Test-Path "$file.blockmap") -or !(Test-Path $meta)) { throw 'Missing updater assets' }
+          if ((Get-Content $meta -First 1) -cne "version: $env:TAG") { throw 'Update version mismatch' }
+          gh release upload "$env:TAG" "$file" "$file.blockmap" --repo "$env:GITHUB_REPOSITORY" --clobber
+          if ($LASTEXITCODE) { throw 'Installer upload failed' }
+          gh release upload "$env:TAG" "$meta" --repo "$env:GITHUB_REPOSITORY" --clobber

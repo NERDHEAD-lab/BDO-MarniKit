@@ -1,0 +1,83 @@
+.portrait-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 20;
+  max-width: 78vw;
+  border: 1px solid #535862;
+  border-radius: 8px;
+  padding: 9px 11px 9px 18px;
+  font-size: 14px;
+  color: #f3f4f6;
+  background: #24282e;
+  box-shadow: 0 6px 26px #0007;
+}
+main:has(dialog[open]) .portrait-toast,
+.studio:has(.settings[open]) .portrait-toast {
+  display: none;
+}
+.portrait-toast small,
+.disk-confirm small {
+  font-size: 13px;
+  color: #bfc4cc;
+}
+.portrait-toast small {
+  overflow-wrap: anywhere;
+}
+.portrait-toast button {
+  padding: 6px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.portrait-toast .ignore-change {
+  margin-left: 9px;
+}
+.portrait-toast button:hover,
+.backup-manager:hover:enabled {
+  background: #363b42;
+}
+.portrait-toast .reapply {
+  color: var(--gold);
+  font-weight: 700;
+  border: 1px solid #8f734a;
+}
+.backup-summary,
+.disk-confirm {
+  display: grid;
+  gap: 14px;
+}
+.backup-summary span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #cbd0d6;
+}
+.backup-summary span strong {
+  color: var(--gold);
+}
+.backup-summary label {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.disk-confirm small {
+  margin-left: 6px;
+  font-weight: 400;
+}
+.disk-confirm > div {
+  font-size: 13px;
+  color: var(--gold);
+  max-height: 30vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1130px) {
+  main > header:has(.undo) .reload {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 5px;
+  }
+}

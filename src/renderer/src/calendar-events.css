@@ -1,0 +1,255 @@
+.event-dialog.boss-alerts {
+  width: min(462px, 95vw);
+}
+.event-dialog .event-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 18px var(--inset) 22px;
+}
+.event-fields > label,
+.event-when label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.event-when {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+}
+.repeat-line,
+.repeat-line > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.repeat-line {
+  justify-content: space-between;
+  font-size: 13px;
+  color: #c9cdd4;
+}
+.repeat-line button {
+  padding: 5px 16px;
+}
+.repeat-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  min-width: 0;
+  margin: -6px 0 0;
+  border: 0;
+  padding: 0;
+}
+.repeat-days button {
+  padding: 6px 0;
+}
+.event-notify {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.event-notify .alarm-times {
+  margin-top: 12px;
+}
+.event-notify .alarm-enable {
+  width: fit-content;
+  color: inherit;
+  font-weight: 600;
+}
+.event-dialog .alarm-footer .remove-event {
+  color: #f29b93;
+  padding-inline: 0;
+  gap: 5px;
+}
+.confirm-event {
+  background: #a83d39;
+  color: #fff;
+}
+.event-dialog .alarm-footer {
+  gap: 8px;
+}
+:where(.event-dialog) .alarm-footer button {
+  flex: none;
+}
+.event-list {
+  overflow: auto;
+  padding: 8px 18px;
+}
+.event-list button {
+  width: 100%;
+  text-align: left;
+  padding: 12px 10px;
+  gap: 12px;
+}
+.event-list span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.event-list small {
+  display: block;
+  color: #bcbfc7;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.event-list svg {
+  color: var(--hint);
+}
+.event-list button:hover {
+  background: #262a31;
+}
+.week-toolbar .my-events {
+  width: auto;
+  gap: 6px;
+  font-size: 13px;
+  padding-inline: 9px;
+  margin-right: 8px;
+}
+.boss-calendar .event-add {
+  white-space: nowrap;
+  padding: 8px 13px;
+  font-size: 13px;
+  gap: 6px;
+}
+.week-grid td:has(.add-here) {
+  position: relative;
+}
+.add-here {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #9edbd4;
+  opacity: 0;
+}
+.add-here:is(:hover, :focus-visible) {
+  opacity: 1;
+  background: #80dfcd12;
+}
+.add-here svg {
+  height: 16px;
+}
+.week-grid .personal-slot {
+  color: #98ddce;
+  font-size: 13px;
+  padding: 3px 4px;
+  gap: 5px;
+  margin: 1px auto;
+  width: calc(100% - 6px);
+  background: #51b7a215;
+  border-radius: 4px;
+}
+.week-grid :where(td[data-past]) .personal-slot {
+  color: #9eadab;
+}
+.personal-slot svg {
+  width: 14px;
+  height: 14px;
+}
+.personal-slot span,
+.personal-feature strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.personal-feature {
+  color: #98ddce;
+  max-width: 100%;
+  padding: 4px;
+}
+.personal-slot:hover,
+.personal-feature:hover {
+  background: #59b7a32b;
+}
+.personal-feature svg {
+  width: 31px;
+  height: 31px;
+}
+.next-spawn .spawn-bosses:has(.personal-feature) {
+  max-height: 96px;
+  overflow: auto;
+}
+@media (max-width: 1020px) {
+  .boss-calendar header {
+    gap: 6px;
+  }
+  .boss-calendar .event-add,
+  .boss-calendar .alarm-trigger {
+    padding-inline: 8px;
+  }
+  .week-grid .personal-slot {
+    font-size: 11px;
+    gap: 3px;
+    padding-inline: 2px;
+  }
+  .personal-slot svg {
+    width: 12px;
+  }
+}
+@media (max-height: 700px) {
+  .event-dialog .event-fields {
+    gap: 10px;
+    padding-block: 12px;
+  }
+  .event-notify {
+    padding-top: 10px;
+  }
+  .event-notify .alarm-times {
+    margin-top: 8px;
+  }
+  .event-dialog .alarm-times button {
+    min-height: 30px;
+    padding-block: 3px;
+  }
+}
+
+.event-flags {
+  display: flex;
+  justify-content: space-between;
+}
+.event-mute {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.event-mute summary {
+  cursor: pointer;
+  color: #dadde3;
+  font-size: 13px;
+}
+.event-mute summary span {
+  margin-left: 6px;
+  color: var(--gold);
+}
+.event-mute .mute-controls {
+  margin-top: 12px;
+}
+@media (max-width: 900px) {
+  .boss-calendar header h1 {
+    font-size: 18px;
+  }
+  .boss-calendar header .server-clock {
+    font-size: 0;
+    gap: 3px;
+  }
+  .boss-calendar header .server-clock time {
+    font-size: 12px;
+  }
+  .boss-calendar .event-add,
+  .boss-calendar .alarm-trigger {
+    font-size: 12px;
+  }
+}
+
+.event-clock {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #c9cdd4;
+}
+.event-clock .alarm-clock {
+  height: 35px;
+}
+.event-list small {
+  white-space: pre-wrap;
+}
