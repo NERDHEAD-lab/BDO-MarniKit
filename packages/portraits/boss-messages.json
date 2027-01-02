@@ -1,0 +1,156 @@
+{
+  "kzarka": {
+    "ko": {
+      "theme": "포효로 세렌디아를 뒤흔들",
+      "spawn": "부패의 군주 크자카의 포효가 세렌디아 전역을 울리고 있습니다."
+    },
+    "en": {
+      "theme": "in Serendia",
+      "spawn": "Kzarka’s roar echoes across Serendia."
+    },
+    "color": "#dc5355"
+  },
+  "nouver": {
+    "ko": {
+      "theme": "모래 폭풍을 몰고 오는",
+      "spawn": "거대 모래 폭풍이 쓸고 간 자리에 누베르의 흔적이 발견되었습니다."
+    },
+    "en": {
+      "theme": "in the wake of a sandstorm",
+      "spawn": "The sandstorm clears, revealing signs of Nouver."
+    },
+    "color": "#e2ac54"
+  },
+  "karanda": {
+    "ko": {
+      "theme": "능선 위로 날개를 펼칠",
+      "spawn": "능선 깊숙한 곳, 카란다의 날갯짓에 하피들이 포효하고 있습니다"
+    },
+    "en": {
+      "theme": "above the ridge",
+      "spawn": "Harpies cry out at the beat of Karanda’s wings."
+    },
+    "color": "#72c6ef"
+  },
+  "kutum": {
+    "ko": {
+      "theme": "붉은 모래 석실에서 깨어날 고대",
+      "spawn": "붉은 모래 석실에서 고대 쿠툼의 심장이 요동치고 있습니다."
+    },
+    "en": {
+      "theme": "in the Scarlet Sand Chamber",
+      "spawn": "Ancient Kutum’s heart stirs in the Scarlet Sand Chamber."
+    },
+    "color": "#ce91e6"
+  },
+  "offin": {
+    "ko": {
+      "theme": "정령의 힘을 흡수하는",
+      "spawn": "정령의 힘이 잠에서 깨어난 오핀에게 모여듭니다."
+    },
+    "en": {
+      "theme": "among the forest spirits",
+      "spawn": "The power of the spirits flows into the awakening Offin."
+    },
+    "color": "#92bd72"
+  },
+  "garmoth": {
+    "ko": {
+      "theme": "둥지를 울릴 붉은 용",
+      "spawn": "붉은 용 가모스의 포효가 둥지에 메아리칩니다."
+    },
+    "en": {
+      "theme": "at the dragon’s nest",
+      "spawn": "Garmoth’s roar rings through the nest."
+    },
+    "color": "#df6746"
+  },
+  "vell": {
+    "ko": {
+      "theme": "대양에 거센 물보라를 일으킬",
+      "spawn": "물보라를 일으키며 대양의 심장 벨이 수면 위로 솟아오릅니다."
+    },
+    "en": {
+      "theme": "in the Great Ocean",
+      "spawn": "Vell breaks the surface in a tower of spray."
+    },
+    "color": "#51bfc3"
+  },
+  "rawr": {
+    "ko": {
+      "theme": "낙시온의 코뿔소 왕",
+      "spawn": "낙시온에 코뿔소의 왕 라우라우의 발굽 소리가 울립니다."
+    },
+    "en": {
+      "theme": "in Narcion",
+      "spawn": "The hoofbeats of Rawr-Rawr, king of the rhinos, echo through Narcion."
+    },
+    "color": "#bca65b"
+  },
+  "quint": {
+    "ko": {
+      "theme": "석화에서 풀려날 태초의 트롤",
+      "spawn": "언덕 위 석상이 갈라지고 태초의 트롤 귄트가 깨어납니다."
+    },
+    "en": {
+      "theme": "on Quint Hill",
+      "spawn": "The statue cracks as Quint, the First Troll, awakens."
+    },
+    "color": "#acaf8e"
+  },
+  "muraka": {
+    "ko": {
+      "theme": "만샤 숲의 오우거 왕",
+      "spawn": "만샤 숲에 오우거의 왕 무라카의 발소리가 울려 퍼집니다."
+    },
+    "en": {
+      "theme": "in Mansha Forest",
+      "spawn": "Muraka’s footsteps shake Mansha Forest."
+    },
+    "color": "#d37856"
+  },
+  "sangoon": {
+    "ko": {
+      "theme": "포효로 호궁을 울릴",
+      "spawn": "산군의 포효가 울려 퍼지자 백성들이 공포에 떨고 있습니다."
+    },
+    "en": {
+      "theme": "at the Tiger Palace",
+      "spawn": "Sangoon’s roar shakes the Tiger Palace."
+    },
+    "color": "#efa14d"
+  },
+  "goldenPig": {
+    "ko": {
+      "theme": "분노로 금돼지굴을 뒤흔들",
+      "spawn": "금돼지왕이 분노만을 품은 채 정처 없이 떠돌아다니고 있습니다."
+    },
+    "en": {
+      "theme": "in Golden Pig Cave",
+      "spawn": "The Golden Pig King charges out in a fury."
+    },
+    "color": "#efc054"
+  },
+  "uturi": {
+    "ko": {
+      "theme": "무신제의 함성 속에 나설",
+      "spawn": "우투리의 함성이 무신제에 울려 퍼지고 있습니다."
+    },
+    "en": {
+      "theme": "at the martial arts tournament",
+      "spawn": "Uturi’s battle cry rises above the crowd."
+    },
+    "color": "#7ebcd4"
+  },
+  "bulgasal": {
+    "ko": {
+      "theme": "홀본의 원한을 품은",
+      "spawn": "불가살의 원통함이 홀본에 울려 퍼지고 있습니다."
+    },
+    "en": {
+      "theme": "in Holbon",
+      "spawn": "Bulgasal’s wrath hangs over Holbon."
+    },
+    "color": "#d45554"
+  }
+}

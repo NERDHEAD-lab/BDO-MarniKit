@@ -1,0 +1,162 @@
+[
+  {
+    "code": 0,
+    "ko": "워리어",
+    "en": "Warrior"
+  },
+  {
+    "code": 4,
+    "ko": "레인저",
+    "en": "Ranger"
+  },
+  {
+    "code": 8,
+    "ko": "소서러",
+    "en": "Sorceress"
+  },
+  {
+    "code": 12,
+    "ko": "자이언트",
+    "en": "Berserker"
+  },
+  {
+    "code": 16,
+    "ko": "금수랑",
+    "en": "Tamer"
+  },
+  {
+    "code": 20,
+    "ko": "무사",
+    "en": "Musa"
+  },
+  {
+    "code": 21,
+    "ko": "매화",
+    "en": "Maehwa"
+  },
+  {
+    "code": 24,
+    "ko": "발키리",
+    "en": "Valkyrie"
+  },
+  {
+    "code": 25,
+    "ko": "쿠노이치",
+    "en": "Kunoichi"
+  },
+  {
+    "code": 26,
+    "ko": "닌자",
+    "en": "Ninja"
+  },
+  {
+    "code": 28,
+    "ko": "위자드",
+    "en": "Wizard"
+  },
+  {
+    "code": 31,
+    "ko": "위치",
+    "en": "Witch"
+  },
+  {
+    "code": 27,
+    "ko": "다크나이트",
+    "en": "Dark Knight"
+  },
+  {
+    "code": 19,
+    "ko": "격투가",
+    "en": "Striker"
+  },
+  {
+    "code": 23,
+    "ko": "미스틱",
+    "en": "Mystic"
+  },
+  {
+    "code": 11,
+    "ko": "란",
+    "en": "Lahn"
+  },
+  {
+    "code": 29,
+    "ko": "아처",
+    "en": "Archer"
+  },
+  {
+    "code": 17,
+    "ko": "샤이",
+    "en": "Shai"
+  },
+  {
+    "code": 5,
+    "ko": "가디언",
+    "en": "Guardian"
+  },
+  {
+    "code": 1,
+    "ko": "하사신",
+    "en": "Hashashin"
+  },
+  {
+    "code": 9,
+    "ko": "노바",
+    "en": "Nova"
+  },
+  {
+    "code": 2,
+    "ko": "세이지",
+    "en": "Sage"
+  },
+  {
+    "code": 10,
+    "ko": "커세어",
+    "en": "Corsair"
+  },
+  {
+    "code": 7,
+    "ko": "드라카니아",
+    "en": "Drakania"
+  },
+  {
+    "code": 30,
+    "ko": "우사",
+    "en": "Woosa"
+  },
+  {
+    "code": 15,
+    "ko": "매구",
+    "en": "Maegu"
+  },
+  {
+    "code": 6,
+    "ko": "스칼라",
+    "en": "Scholar"
+  },
+  {
+    "code": 33,
+    "ko": "도사",
+    "en": "Dosa"
+  },
+  {
+    "code": 34,
+    "ko": "데드아이",
+    "en": "Deadeye"
+  },
+  {
+    "code": 3,
+    "ko": "오공",
+    "en": "Wukong"
+  },
+  {
+    "code": 32,
+    "ko": "세라핌",
+    "en": "Seraph"
+  },
+  {
+    "code": 35,
+    "ko": "에이전트",
+    "en": "Agent"
+  }
+]
